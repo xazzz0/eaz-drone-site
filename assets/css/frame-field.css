@@ -1297,20 +1297,24 @@ article#main[role=main] h3 { font-size: clamp(25px,3vw,38px); }
 .quote-page p { margin-top: 16px; max-width: 45ch; overflow-wrap: anywhere; }
 .quote-intro .eyebrow { color: #095c56; }
 .quote-page h2 { font-size: clamp(26px,3vw,38px); line-height: 1.1; }
-#quick-quote, .quote-card { display: grid; gap: 16px; min-width: 0; padding: 32px; border-radius: 20px; background: white; }
-#quick-quote label { display: grid; gap: 6px; min-width: 0; font-size: 14px; font-weight: 600; }
-#quick-quote :is(input, textarea, select) {
-  appearance: auto; width: 100%; min-width: 0; padding: 11px; border: 1px solid #989b94;
-  border-radius: 8px; font: 400 16px/1.35 var(--font-body); background: #fafaf8; color: var(--color-ink);
+.quote-card { display: grid; gap: 16px; min-width: 0; padding: 32px; border-radius: 20px; background: white; }
+.quote-intro:has(+ #full-request) .direct { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+@media (max-width: 760px) {
+  .quote-intro:has(+ #full-request) .eyebrow { display: none; }
+  .quote-intro:has(+ #full-request) h1 { margin-top: 0; font-size: clamp(32px, 11vw, 46px); }
+  .quote-intro:has(+ #full-request) p { margin-top: 10px; font-size: 14px; }
 }
-#quick-quote textarea { resize: vertical; }
-#quick-quote button { cursor: pointer; }
-#draft-status { font-size: 13px; margin: 0; color: #505750; }
-#full-request { grid-column: 1/-1; border-block: 1px solid #c9cac4; padding: 18px 0; }
-#full-request summary { cursor: pointer; display: list-item; list-style: disclosure-closed inside; font-size: 18px; font-weight: 600; }
-#full-request[open] summary { list-style-type: disclosure-open; }
-#full-request iframe { margin-top: 24px; }
-#full-request p { max-width: 68ch; }
+#full-request { min-width: 0; scroll-margin-top: 96px; container-type: inline-size; }
+#full-request iframe { display: block; width: 100%; border: 0; border-radius: 16px; height: 3750px; }
+/* Reserve space for wrapped questions in the cross-origin form. */
+@container (max-width: 640px) { #full-request iframe { height: 3850px; } }
+@container (max-width: 500px) { #full-request iframe { height: 4090px; } }
+@container (max-width: 400px) { #full-request iframe { height: 4410px; } }
+@container (max-width: 350px) { #full-request iframe { height: 4650px; } }
+@container (max-width: 310px) { #full-request iframe { height: 4900px; } }
+@media (min-width: 761px) and (min-height: 650px) {
+  .quote-intro:has(+ #full-request) { position: sticky; top: 110px; }
+}
 @media(max-width:1080px) {
   #header.site-header { grid-template-columns: 1fr auto; gap: 5px 8px; padding: 10px 14px 5px; margin-top: 8px; }
   #header .site-nav { grid-row: 2; grid-column: 1/-1; width: 100%; justify-content: space-between; gap: 0; }
@@ -1323,7 +1327,7 @@ article#main[role=main] h3 { font-size: clamp(25px,3vw,38px); }
 @media(max-width:760px) {
   .quote-page { grid-template-columns: minmax(0,1fr); gap: 20px; }
   .quote-page { padding-block: 32px; }
-  #quick-quote, .quote-card { padding: 20px; }
+  .quote-card { padding: 20px; }
   #banner { min-height: 440px; margin-top: 14px; }
   #banner h1, #banner h2 { font-size: clamp(34px,12vw,68px); max-width: 100%; overflow-wrap: anywhere; }
   #banner:is(.field-hero,.service-hero) { min-height: 510px; }
