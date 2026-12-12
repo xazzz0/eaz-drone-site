@@ -37,7 +37,8 @@
     else if (url.protocol === 'mailto:') name = 'click_to_email';
     else if (url.hostname === 'forms.gle' ||
       (url.hostname === 'docs.google.com' && url.pathname.indexOf('/forms/') === 0)) name = 'booking_form_open';
-    else if (url.origin === window.location.origin && url.pathname === '/pages/booking.html') name = 'quote_request_click';
+    else if (url.origin === window.location.origin && url.pathname === '/pages/booking.html' &&
+      window.location.pathname !== url.pathname) name = 'quote_request_click';
     if (name) track(name, link);
   });
 })();

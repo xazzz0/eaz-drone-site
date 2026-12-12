@@ -43,6 +43,10 @@ test('call, email, quote and external form actions remain distinct from submissi
   const p = page();
   p.click('tel:+18507337033');
   p.click('mailto:info@eazdrones.com?body=private%20project%20details');
+  p.click('#main');
+  p.click('/pages/booking.html');
+  assert.equal(p.observed.length, 2, 'Booking self-navigation is not a quote request');
+  p.window.location = new URL('https://www.eazdrones.com/pages/services.html?service=property-media');
   p.click('/pages/booking.html?service=construction-progress');
   p.click('https://forms.gle/As2hiR8MxSg2ZkPt9');
   assert.deepEqual(p.observed.map((x) => x.event), ['click_to_call', 'click_to_email', 'quote_request_click', 'booking_form_open']);

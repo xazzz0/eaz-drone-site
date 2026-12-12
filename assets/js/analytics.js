@@ -8,7 +8,7 @@
   var enabled = false;
   var started = false;
   var panel;
-  var settingsButton;
+  var openedBy;
   window['ga-disable-' + measurementId] = true;
 
   function readChoice() {
@@ -63,7 +63,8 @@
     enabled = value === 'allowed';
     try { localStorage.setItem(storageKey, JSON.stringify({ value: value, savedAt: Date.now() })); } catch (_) {}
     if (panel) panel.hidden = true;
-    if (settingsButton) settingsButton.focus();
+    if (openedBy) openedBy.focus({ preventScroll: true });
+    openedBy = null;
     if (enabled) start();
     else {
       window['ga-disable-' + measurementId] = true;
@@ -75,8 +76,11 @@
 
   window.eazAnalytics = {
     isEnabled: function () { return enabled && started; },
-    openSettings: function () {
-      if (panel) { panel.hidden = false; panel.querySelector('button').focus(); }
+    openSettings: function (event) {
+      openedBy = event && event.currentTarget;
+      panel.className = 'analytics-choice analytics-choice--settings';
+      panel.hidden = false;
+      panel.querySelector('button').focus();
     }
   };
   var choice = readChoice();
@@ -91,9 +95,11 @@
   panel.querySelectorAll('[data-choice]').forEach(function (button) {
     button.addEventListener('click', function () { choose(button.getAttribute('data-choice')); });
   });
-  document.body.appendChild(panel);
+  // Inline on first visit. Only the explicit footer control opens a floating panel.
+  var placement = document.querySelector('#banner, main, [role="main"]');
+  if (placement) placement.after(panel);
+  else document.body.appendChild(panel);
   document.querySelectorAll('[data-analytics-settings]').forEach(function (button) {
-    if (!settingsButton) settingsButton = button;
     button.hidden = false;
     button.addEventListener('click', window.eazAnalytics.openSettings);
   });

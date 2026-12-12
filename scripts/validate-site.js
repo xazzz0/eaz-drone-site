@@ -32,6 +32,10 @@ function checkLocalURL(target, file, relative) {
 for (const file of htmlFiles) {
   const text = fs.readFileSync(file, 'utf8');
   const relative = path.relative(root, file);
+  if ((text.match(/src="[^"]*assets\/js\/site-ui\.js"/g) || []).length !== 1) problems.push(relative + ': missing or duplicated navigation script');
+  if ((text.match(/<main\b|role="main"/g) || []).length !== 1) problems.push(relative + ': expected one main landmark');
+  if (!text.includes('class="skip-link"')) problems.push(relative + ': missing skip link');
+  if (text.includes('href="/index.html"')) problems.push(relative + ': link directly to /');
   if (!/<html\s+[^>]*lang=["']en["']/i.test(text)) problems.push(`${relative}: missing <html lang="en">`);
   if (!/<title>\s*[^<]+<\/title>/i.test(text)) problems.push(`${relative}: missing title`);
   if (!/<meta\s+name=["']description["'][^>]+content=["'][^"']+[^>]*>/i.test(text)) problems.push(`${relative}: missing description`);

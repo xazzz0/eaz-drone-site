@@ -1,9 +1,13 @@
 .analytics-choice {
-  position: fixed; z-index: 10000; bottom: 16px; left: 16px; right: 16px;
-  max-width: 940px; margin: 0 auto; padding: 20px; background: #f3f1ec; color: #161616;
-  border: 1px solid #c7c3ba; border-radius: 16px; box-shadow: 0 8px 32px #0003;
+  width: min(var(--container-max), calc(100% - 2 * var(--space-gutter)));
+  margin: 20px auto 0; padding: 16px 20px; background: #f3f1ec; color: #161616;
+  border: 1px solid #d8d5cc; border-radius: 16px; justify-content: space-between;
   display: flex; align-items: center; gap: 24px; font: 14px/1.5 Inter, sans-serif;
-  max-height: calc(100vh - 32px); overflow: auto;
+}
+.analytics-choice--settings {
+  position: fixed; z-index: 10000; bottom: 16px; left: 16px; right: 16px;
+  max-width: 940px; max-height: calc(100vh - 32px); overflow: auto;
+  box-shadow: 0 8px 32px #0003;
 }
 .analytics-choice[hidden] { display: none; }
 .analytics-choice p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; }

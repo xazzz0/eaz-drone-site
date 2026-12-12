@@ -1,11 +1,5 @@
 /* Service detail pages share the existing Frame & Field design tokens. */
-#banner.service-hero { min-height: 560px; }
-#banner.service-hero .inner { max-width: 980px; }
-#banner.service-hero h1 { max-width: 16ch; font-size: clamp(54px, 7.4vw, 104px); }
-#banner.service-hero p { max-width: 58ch; }
-#banner.service-hero .button--primary,
 .service-detail .quote-panel .button--primary { background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }
-#banner.service-hero .button:not(.button--primary),
 .service-detail .quote-panel .button:not(.button--primary) { background: transparent; border-color: #777; color: var(--color-paper); }
 .service-detail .service-section { padding-block: 64px; border-bottom: 1px solid var(--color-hairline); }
 .service-detail .service-section:first-child { padding-top: 0; }
@@ -48,8 +42,6 @@
 .quote-context li { padding: 8px 0 !important; }
 [hidden] { display: none !important; }
 @media (max-width: 700px) {
-  #banner.service-hero { min-height: 480px; }
-  #banner.service-hero .inner { padding: 32px 24px; }
   .service-detail .service-grid, .service-paths { grid-template-columns: 1fr; gap: 24px; }
   .service-detail .service-section { padding-block: 44px; }
   .service-detail .quote-panel { padding: 24px; }
