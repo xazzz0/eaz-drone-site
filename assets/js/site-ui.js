@@ -25,10 +25,26 @@
 
     header.style.setProperty("--header-scale", scale.toFixed(2));
     header.classList.toggle("site-header--compact", scale < 0.9);
+    document.documentElement.style.setProperty("--header-height", header.offsetHeight + "px");
+  }
+
+  function revealSection() {
+    var section = document.getElementById(location.hash.slice(1));
+    if (!section) return;
+    if (section.matches("details")) section.open = true;
+    section.scrollIntoView({ block: "start", behavior: "instant" });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     updateHeaderDensity();
+    if (location.hash) revealSection();
+    window.addEventListener("hashchange", revealSection);
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest("a[href]");
+      if (link && link.hash && link.href === location.href && !event.ctrlKey && !event.metaKey) {
+        revealSection();
+      }
+    });
     window.addEventListener("resize", updateHeaderDensity, { passive: true });
     window.addEventListener("orientationchange", updateHeaderDensity, { passive: true });
 

@@ -10,7 +10,7 @@ function browser(options = {}) {
   const requests = [], cookies = [], panels = [];
   let stored = options.choice ? JSON.stringify({ value: options.choice, savedAt: Date.now() - (options.age || 0) }) : null;
   let reloads = 0;
-  const settings = { hidden: true, focus() {}, addEventListener(name, callback) { this.click = callback; } };
+  const settings = { hidden: true, focus(options) { this.focused = options; }, addEventListener(name, callback) { this.click = () => callback({currentTarget:this}); } };
   function button(value) { return { getAttribute: () => value, focus() {}, addEventListener(name, callback) { this.click = callback; } }; }
   const allow = button('allowed'), decline = button('declined');
   const document = {
@@ -20,6 +20,7 @@ function browser(options = {}) {
     createElement(tag) {
       return tag === 'section' ? { setAttribute() {}, querySelectorAll: () => [allow, decline], querySelector: () => allow } : {};
     },
+    querySelector: () => null,
     querySelectorAll: () => [settings],
     get cookie() { return '_ga=old; _ga_5CK2VV2CZW=session; useful=keep'; },
     set cookie(value) { cookies.push(value); }
@@ -48,8 +49,11 @@ test('no Google requests or event queue before consent; decline persists without
   assert.equal(JSON.parse(b.stored).value, 'declined');
   assert.equal(b.requests.length, 0);
   assert.equal(b.panels[0].hidden, true);
+  assert.equal(b.settings.focused, undefined);
   b.settings.click();
   assert.equal(b.panels[0].hidden, false);
+  b.decline.click();
+  assert.equal(b.settings.focused.preventScroll, true);
 });
 
 test('allow initializes the supplied stream once with sanitized URLs and advertising disabled', () => {

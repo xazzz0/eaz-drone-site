@@ -1,14 +1,14 @@
 $root = Split-Path -Parent $PSScriptRoot
-$headerDefault = Get-Content (Join-Path $root 'assets\fragments\header.html') -Raw
-$headerAlt = Get-Content (Join-Path $root 'assets\fragments\header-alt.html') -Raw
-$footer = Get-Content (Join-Path $root 'assets\fragments\footer.html') -Raw
+$headerDefault = Get-Content (Join-Path $root 'assets\fragments\header.html') -Raw -Encoding UTF8
+$headerAlt = Get-Content (Join-Path $root 'assets\fragments\header-alt.html') -Raw -Encoding UTF8
+$footer = Get-Content (Join-Path $root 'assets\fragments\footer.html') -Raw -Encoding UTF8
 
 $pages = @(
     Join-Path $root 'index.html'
 ) + @(Get-ChildItem (Join-Path $root 'pages') -Filter '*.html' | ForEach-Object { $_.FullName }) + @(Get-ChildItem (Join-Path $root 'cities') -Filter '*.html' | ForEach-Object { $_.FullName })
 
 foreach ($page in $pages) {
-    $text = Get-Content $page -Raw
+    $text = Get-Content $page -Raw -Encoding UTF8
 
     $altPlaceholder = '<div data-site-header data-variant="alt"></div>'
     $defaultPlaceholder = '<div data-site-header data-variant="default"></div>'
